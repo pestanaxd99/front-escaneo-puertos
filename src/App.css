@@ -1,0 +1,297 @@
+/* src/App.css */
+
+/* --- Variables de Color (Tema Oscuro) --- */
+:root {
+  --bg-color: #0d1117;
+  --card-bg-color: #161b22;
+  --border-color: #30363d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --accent-color: #58a6ff;
+  --success-color: #3fb950;
+  --error-color: #f85149;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+/* --- Estilos Globales y Reset --- */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.App {
+  text-align: center;
+}
+
+/* --- Contenedor Principal --- */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  /* Fondo sutil */
+  background-image: 
+    radial-gradient(at 47% 33%, hsl(215.00, 80%, 10%) 0, transparent 59%),
+    radial-gradient(at 82% 65%, hsl(218, 39%, 11%) 0, transparent 55%);
+}
+
+.app-header {
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(to right, var(--accent-color), var(--success-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(88, 166, 255, 0.3));
+}
+
+.app-header p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-top: 10px;
+  max-width: 500px;
+}
+
+/* --- Contenido Principal --- */
+.main-content {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* --- Sección de Escaneo --- */
+.scan-section {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 50px auto;
+}
+
+.input-container {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.input-wrapper {
+  position: relative;
+  flex-grow: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scan-input {
+  width: 100%;
+  font-size: 1rem;
+  font-family: var(--font-family);
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  padding: 14px 18px 14px 50px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.scan-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+}
+
+.input-wrapper:focus-within .search-icon {
+  color: var(--accent-color);
+}
+
+.scan-button {
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: #fff;
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.scan-button:hover:not(:disabled) {
+  background-color: #4a8fe7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.25);
+}
+
+.scan-button:active {
+  transform: translateY(0);
+}
+
+.scan-button:disabled {
+  background-color: var(--text-secondary);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.disclaimer {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* --- Sección de Resultados --- */
+.results-section {
+  min-height: 100px;
+}
+
+.spinner {
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--accent-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 40px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.message-box {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 25px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.message-box.error {
+  border-left: 5px solid var(--error-color);
+}
+
+.message-box.success {
+  border-left: 5px solid var(--success-color);
+}
+
+.message-box h3 {
+  margin-top: 0;
+}
+
+.results-card {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: left;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.results-card h2 {
+  margin-top: 0;
+  color: var(--text-primary);
+  font-size: 1.8rem;
+}
+
+.results-card h2 span {
+  color: var(--accent-color);
+}
+
+.scan-info {
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+
+.ports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.port-card {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  gap: 15px;
+}
+
+.port-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.port-card.open {
+  border-color: var(--success-color);
+  box-shadow: 0 0 15px rgba(63, 185, 80, 0.2), 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.port-card.open:hover {
+    box-shadow: 0 0 20px rgba(63, 185, 80, 0.3), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.port-icon {
+  color: var(--success-color);
+  flex-shrink: 0;
+}
+
+.port-info {
+  text-align: left;
+}
+
+.port-info h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.port-info p {
+  margin: 5px 0 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- Responsividad --- */
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .input-container {
+    flex-direction: column;
+  }
+
+  .scan-button {
+    width: 100%;
+  }
+}
